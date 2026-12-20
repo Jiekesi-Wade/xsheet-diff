@@ -1,0 +1,69 @@
+<idea-plugin>
+  <id>local.excel.diff.viewer</id>
+  <name>XSheet Diff</name>
+  <version>1.0.3</version>
+  <vendor>Jiekesi</vendor>
+  <idea-version since-build="243"/>
+  <depends>com.intellij.modules.platform</depends>
+  <depends>com.intellij.modules.vcs</depends>
+  <description><![CDATA[
+    <p><b>Review Git changes to Excel files in IntelliJ IDEA.</b> Check import templates before committing or browse earlier commits to trace changes to fields, formulas, and formatting. Supports .xls and .xlsx files.</p>
+    <h3>Quick start</h3>
+    <p>Select an Excel file in Commit or Git Log and press <b>Ctrl + D</b> to open the diff. Select a worksheet and enable <b>Show changes only</b> to hide unchanged items.</p>
+    <h3>Review changes</h3>
+    <ul>
+      <li><b>Smart row and column matching</b> tries to align old and new cell addresses after you insert or delete rows or columns. This reduces noise from shifted cells. By default, the viewer compares cells at the same address.</li>
+      <li><b>Content and formatting</b> covers cell values, formulas, comments, data validation, merged ranges, visibility, colors, number formats, and defined names.</li>
+      <li><b>Change summary</b> counts additions, deletions, and modifications in the selected scope.</li>
+      <li><b>Locate source file</b> selects the corresponding working tree file in the Project tool window.</li>
+      <li><b>Native viewer</b> shows both versions side by side as tables. When you return to the diff, your worksheet selection and filters are preserved.</li>
+    </ul>
+    <p><b>Local, read-only comparison.</b> The plugin parses workbooks on your computer without uploading them. In-memory caching is off by default. The native viewer uses read-only temporary copies.</p>
+    <p><b>Settings</b> → Tools → XSheet Diff</p>
+  ]]></description>
+  <change-notes><![CDATA[
+    <h3>V1.0.3 · Cross-platform support</h3>
+    <ul><li>Renamed the plugin to XSheet Diff. Updated parser startup and temporary file handling for Windows, macOS, and Linux.</li></ul>
+    <h3>V1.0.0 · Source file navigation and view switching</h3>
+    <ul>
+      <li><b>Locate source file.</b> Select the current Excel file in the Project tree with one click, or enable automatic selection when opening a diff.</li>
+      <li><b>Switch views.</b> Switch between the text diff and the native Excel table view.</li>
+      <li><b>Keep your place.</b> Refreshing or switching views preserves the selected worksheet and filters.</li>
+      <li><b>Customize defaults.</b> Enable smart row and column matching by default and adjust your comparison preferences.</li>
+    </ul>
+    <h3>V0.5.0 · Smart row and column matching</h3>
+    <ul>
+      <li>Detect contiguous blocks of inserted or deleted rows and columns to reduce redundant differences caused by shifted cells.</li>
+      <li>See how cell positions changed with old-to-new address mappings.</li>
+      <li>Choose between strict cell address comparison and smart matching.</li>
+      <li>Improved version isolation so the native viewer displays the left and right versions independently.</li>
+    </ul>
+    <h3>V0.4.0 · Preferences and stability</h3>
+    <ul>
+      <li>Choose file formats, comparison options, and display defaults in a dedicated settings panel.</li>
+      <li>Set limits on file size, the number of cells scanned, and parsing time.</li>
+      <li>Cancel or retry parsing, copy diagnostics, or switch to the fallback viewer if parsing fails.</li>
+      <li>Added optional in-memory caching, disabled by default.</li>
+    </ul>
+    <h3>V0.3.0 · Viewing and filtering changes</h3>
+    <ul>
+      <li>Switch between worksheets to review each sheet separately.</li>
+      <li>Hide unchanged items with Show changes only.</li>
+      <li>See counts of additions, deletions, modifications, and affected worksheets.</li>
+      <li>Refresh manually to reload file contents.</li>
+    </ul>
+    <h3>V0.2.0 · Enhanced Excel parsing</h3>
+    <ul>
+      <li>Compare cell contents, data types, formulas, and comments.</li>
+      <li>Compare font and fill colors, date formats, and number formats.</li>
+      <li>Compare merged ranges, hidden rows and columns, and worksheet visibility.</li>
+      <li>Compare data validation rules, drop-down list references, and defined names.</li>
+      <li>Group adjacent ranges with identical formatting to reduce repetition.</li>
+    </ul>
+  ]]></change-notes>
+  <extensions defaultExtensionNs="com.intellij">
+    <applicationService serviceImplementation="local.excel.Settings"/>
+    <applicationConfigurable parentId="tools" id="local.excel.settings" displayName="XSheet Diff" instance="local.excel.SettingsPage"/>
+    <diff.DiffTool implementation="local.excel.ExcelTool" order="first"/>
+  </extensions>
+</idea-plugin>
