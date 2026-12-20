@@ -17,6 +17,9 @@ foreach($entry in Get-Content dependencies.lock){
     if((Get-FileHash $file).Hash -ne $hash){throw "Checksum mismatch: $file"}
     Copy-Item $file "$target/worker/"
 }
+foreach($doc in 'LICENSE','NOTICE','THIRD_PARTY_NOTICES.md','dependencies.lock','licenses'){
+    Copy-Item -LiteralPath $doc -Destination $target -Recurse
+}
 $api="$IdeaHome/lib/*$sep$IdeaHome/lib/modules/intellij.platform.vcs.impl.jar"
 $worker="$target/worker/*"
 $flags=@('-proc:none','-encoding','UTF-8','--release','21')
