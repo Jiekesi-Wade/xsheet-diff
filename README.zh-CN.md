@@ -1,6 +1,6 @@
 # XSheet Diff
 
-[English](README.md) · 简体中文 · [构建指南](BUILD.md) · [Apache 2.0](LICENSE)
+[English](README.md) · 简体中文 · [构建指南](BUILD.md) · [迭代日志](CHANGELOG.zh-CN.md) · [Apache 2.0](LICENSE)
 
 在 IntelliJ IDEA 里查看 Excel 工作簿的 Git 差异。提交前检查模板，或在 Git Log 中追溯历史修改。支持 .xls 和 .xlsx，在本机对比两个版本，无需安装 Microsoft Excel 或配置 Git textconv。
 

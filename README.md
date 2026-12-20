@@ -1,6 +1,6 @@
 # XSheet Diff
 
-English · [简体中文](README.zh-CN.md) · [Build guide / 构建指南](BUILD.md) · [Apache 2.0](LICENSE)
+English · [简体中文](README.zh-CN.md) · [Build guide / 构建指南](BUILD.md) · [Changelog](CHANGELOG.md) · [Apache 2.0](LICENSE)
 
 Review changes to Excel workbooks in IntelliJ IDEA before a commit or while browsing Git history. XSheet Diff compares two versions of an .xls or .xlsx file locally, without Microsoft Excel or a Git textconv driver.
 
