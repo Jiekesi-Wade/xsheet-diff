@@ -81,11 +81,19 @@ public final class ExcelTool implements FrameDiffTool {
         private void locate(boolean manual){
             var project=context.getProject();
             if(closed||project==null||project.isDisposed())return;
-            var file=source();
+            // Swing callbacks may run on the EDT without platform read access.
+            VirtualFile file=com.intellij.openapi.application.ReadAction.compute(()->{
+                if(project.isDisposed())return null;
+                var candidate=source();
+                if(candidate==null||!candidate.isValid()||candidate.isDirectory()
+                    ||!candidate.isInLocalFileSystem())return null;
+                return com.intellij.openapi.roots.ProjectFileIndex.getInstance(project)
+                    .isInContent(candidate)?candidate:null;
+            });
+            if(closed||project.isDisposed())return;
             var tree=com.intellij.openapi.wm.ToolWindowManager.getInstance(project)
                 .getToolWindow(com.intellij.openapi.wm.ToolWindowId.PROJECT_VIEW);
-            if(tree==null||file==null||!file.isValid()||file.isDirectory()||!file.isInLocalFileSystem()
-                ||!com.intellij.openapi.roots.ProjectFileIndex.getInstance(project).isInContent(file)){
+            if(tree==null||file==null||!file.isValid()){
                 if(manual)com.intellij.openapi.ui.Messages.showInfoMessage(project,
                     "源文件已删除、已移动或不在当前项目中。","定位源文件");
                 return;
@@ -228,7 +236,7 @@ public final class ExcelTool implements FrameDiffTool {
                 retry.addActionListener(e->load(true));
                 var copy=new JButton("复制诊断");
                 copy.addActionListener(e->com.intellij.openapi.ide.CopyPasteManager.getInstance().setContents(
-                    new java.awt.datatransfer.StringSelection("XSheet Diff V1.0.3 · "+error)));
+                    new java.awt.datatransfer.StringSelection("XSheet Diff V1.0.4 · "+error)));
                 tools.add(retry);addLocator(tools);tools.add(settingsButton());tools.add(copy);
                 var binary=com.intellij.diff.tools.binary.BinaryDiffTool.INSTANCE;
                 if(binary.canShow(context,request)){

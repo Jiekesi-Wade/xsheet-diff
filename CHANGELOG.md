@@ -4,8 +4,10 @@
 
 This history includes builds made before the repository went public. Older entries use the original name, Excel Diff Viewer. A version listed here may not have a downloadable GitHub Release.
 
-## Unreleased
+## V1.0.4 · Source file navigation and Chinese plugin details
 
+- Fixed a read access error during manual and automatic source file navigation, reported on IntelliJ IDEA 2026.1.3.
+- Switched the plugin overview and release notes to Simplified Chinese.
 - Added the [Apache 2.0 license](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md) and bilingual [build instructions](BUILD.md). New builds include license files in the ZIP.
 
 ## V1.0.3 · XSheet Diff and cross-platform support

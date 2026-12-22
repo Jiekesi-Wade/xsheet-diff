@@ -4,8 +4,10 @@
 
 这里也记录了仓库公开前的版本。插件原名为 Excel Diff Viewer，部分历史版本没有对应的 GitHub Release 安装包。
 
-## 未发布
+## V1.0.4 · 源文件定位修复与中文插件介绍
 
+- 修复在 IDEA 2026.1.3 中手动或自动定位源文件时可能出现的项目索引读访问异常。
+- 将插件简介（Overview）和版本更新记录（What's New）改为简体中文。
 - 补充 [Apache 2.0 许可证](LICENSE)、[第三方声明](THIRD_PARTY_NOTICES.md)和中英文[构建指南](BUILD.md)。新构建的 ZIP 会附带许可文件。
 
 ## V1.0.3 · 更名与跨平台支持
