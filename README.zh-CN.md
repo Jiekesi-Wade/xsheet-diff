@@ -4,6 +4,13 @@
 
 在 IntelliJ IDEA 里查看 Excel 工作簿的 Git 差异。提交前检查模板，或在 Git Log 中追溯历史修改。支持 .xls 和 .xlsx，在本机对比两个版本，无需安装 Microsoft Excel 或配置 Git textconv。
 
+## 环境要求
+
+- **IDE 与 Java**　需要 IntelliJ IDEA 2024.3（构建号 243）或更高版本。插件使用 IDEA 自带的 Java 运行环境（Java 21 或更高版本），无需另装 JDK，项目仍可使用 Java 8。
+- **操作系统**　解析器适配 Windows、Linux 和 macOS，已在 Windows 和 Linux 上测试。Linux 下的完整 IDE 操作流程和 macOS 上的运行情况尚未验证。
+- **Git 与文件**　在 Commit 或 Git Log 中查看差异时，请先在 IDEA 中配置 Git 并打开 Git 仓库。支持未加密的 `.xls` 和 `.xlsx` 文件。无需安装 Excel 或 WPS，也无需配置 Git textconv 或修改 `.gitattributes`。原生表格预览需要 IDEA 提供相应的查看器。
+- **本地权限**　IDEA 需要能够启动 Java 子进程并读写临时文件。两个版本的文件都在本地时，可离线对比。
+
 ## 快速上手
 
 1. 按[构建指南](BUILD.md)生成 ZIP。在 Settings → Plugins 的齿轮菜单中选择 Install Plugin from Disk，选中 ZIP，按提示重启。
@@ -20,7 +27,7 @@
 
 ## 兼容性与限制
 
-最低支持 IntelliJ IDEA 2024.3（构建号 243）。1.0.3 在 2024.3.5 上通过 Plugin Verifier，另已通过 2026.2 API 编译检查。解析进程通过 Windows 和 Linux 测试，尚未验证 macOS 和 Linux 完整 IDE 操作流程。
+V1.0.4 已通过 IDEA 2024.3.5 的 Plugin Verifier 检查。源文件定位修复已使用 IDEA 2026.1.3 的核心和项目模型 API 编译验证，尚未在该版本的实际界面中验收。V1.0.3 另通过了 2026.2 API 编译检查。
 
 在 Settings → Tools → XSheet Diff 可调整对比选项及限制。每侧默认文件上限 16 MiB，最多扫描 15 万格，解析子进程超时 30 秒。插件不重新计算公式，不覆盖所有视觉细节，不支持加密文件。未发现差异不代表文件逐字节相同。
 
