@@ -236,7 +236,7 @@ public final class ExcelTool implements FrameDiffTool {
                 retry.addActionListener(e->load(true));
                 var copy=new JButton("复制诊断");
                 copy.addActionListener(e->com.intellij.openapi.ide.CopyPasteManager.getInstance().setContents(
-                    new java.awt.datatransfer.StringSelection("XSheet Diff V1.0.4 · "+error)));
+                    new java.awt.datatransfer.StringSelection("XSheet Diff V1.1.0 · "+error)));
                 tools.add(retry);addLocator(tools);tools.add(settingsButton());tools.add(copy);
                 var binary=com.intellij.diff.tools.binary.BinaryDiffTool.INSTANCE;
                 if(binary.canShow(context,request)){

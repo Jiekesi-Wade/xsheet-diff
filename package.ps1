@@ -28,8 +28,8 @@ Invoke-Jdk javac ($flags+@('-cp',$worker,'-d',"$root/worker")+(Get-ChildItem par
 Invoke-Jdk jar @('cf',"$target/lib/ExcelDiffViewer.jar",'-C',"$root/classes",'.','-C','resources','.')
 Invoke-Jdk jar @('cf',"$target/worker/worker.jar",'-C',"$root/worker",'.')
 $cp="$target/lib/*$sep$worker$sep$api$sep$root/tests"
-Invoke-Jdk javac ($flags+@('-cp',$cp,'-d',"$root/tests",'tests/AlignmentTest.java','tests/ParserTest.java','tests/PlatformTest.java'))
-foreach($test in 'ParserTest','local.excel.AlignmentTest','local.excel.PlatformTest'){
+Invoke-Jdk javac ($flags+@('-cp',$cp,'-d',"$root/tests",'tests/AlignmentTest.java','tests/ParserTest.java','tests/PlatformTest.java','tests/MergeTest.java'))
+foreach($test in 'ParserTest','local.excel.AlignmentTest','local.excel.PlatformTest','local.excel.MergeTest'){
     $params=@('-Dlog4j2.statusLoggerLevel=OFF','-cp',$cp,$test)
     if($test -eq 'local.excel.PlatformTest'){$params+="$target/worker"}
     Invoke-Jdk java $params

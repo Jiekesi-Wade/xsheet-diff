@@ -4,6 +4,12 @@
 
 This history includes builds made before the repository went public. Older entries use the original name, Excel Diff Viewer. A version listed here may not have a downloadable GitHub Release.
 
+## V1.1.0 · Three-way Excel conflict preview
+
+- Compare the left and right workbooks against a read-only base, with color-coded changes and full row details.
+- Filter by worksheet or changed items and optionally align shifted cells.
+- Export all three originals or confirm one whole workbook in IDEA. Cancel leaves the conflict unresolved.
+
 ## V1.0.4 · Source file navigation and Chinese plugin details
 
 - Fixed a read access error during manual and automatic source file navigation, reported on IntelliJ IDEA 2026.1.3.

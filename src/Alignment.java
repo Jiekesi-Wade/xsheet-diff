@@ -132,6 +132,16 @@ final class Alignment {
         return result;
     }
 
+    // Map a side cell back to base coordinates. Insertions have no base cell.
+    String baseAddress(String sheet,String address){
+        Plan plan=plans.get(sheet);
+        if(plan==null)return address;
+        Matcher m=ADDRESS.matcher(address);
+        if(!m.matches())return address;
+        int col=plan.cols.original(plan.cols.map(number(m.group(1)),false),true);
+        int row=plan.rows.original(plan.rows.map(Integer.parseInt(m.group(2)),false),true);
+        return col<0||row<0?"+"+address:letters(col)+row;
+    }
     String apply(String text,boolean left){
         if(plans.isEmpty())return text;
         StringBuilder out=new StringBuilder();

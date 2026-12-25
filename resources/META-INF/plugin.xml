@@ -1,13 +1,14 @@
 <idea-plugin>
   <id>local.excel.diff.viewer</id>
   <name>XSheet Diff</name>
-  <version>1.0.4</version>
+  <version>1.1.0</version>
   <vendor>Jiekesi</vendor>
   <idea-version since-build="243"/>
   <depends>com.intellij.modules.platform</depends>
   <depends>com.intellij.modules.vcs</depends>
   <description><![CDATA[
-    <p><b>在 IntelliJ IDEA 中查看 Excel 文件的 Git 差异。</b>提交前核对导入模板，也可以从历史提交中追溯字段、公式和格式的变化。支持 .xls 和 .xlsx 文件。</p>
+    <p><b>XSheet Diff for IntelliJ IDEA - Excel (.xls, .xlsx)</b></p>
+    <p>在 IntelliJ IDEA 中查看 Excel 文件的 Git 差异。提交前核对导入模板，也可以从历史提交中追溯字段、公式和格式的变化。支持 .xls 和 .xlsx 文件。</p>
     <h3>快速上手</h3>
     <p>在提交窗口（Commit）或 Git 日志（Git Log）中选中 Excel 文件，按 <b>Ctrl + D</b> 打开对比视图。选择工作表，勾选<b>仅看变化</b>即可隐藏未改动的内容。</p>
     <h3>查看差异</h3>
@@ -16,12 +17,15 @@
       <li><b>内容与格式</b>　对比单元格值、公式、批注、数据验证、合并区域、可见性、颜色、数字格式和定义名称。</li>
       <li><b>变更统计</b>　按当前选择的范围统计新增、删除和修改的数量。</li>
       <li><b>定位源文件</b>　在项目树（Project）中选中工作区内对应的 Excel 文件。</li>
+      <li><b>三方冲突对比</b>　在合并窗口中查看双方相对基准的变化，可导出三份原件或选择整份文件，不自动合并单元格。</li>
       <li><b>原生查看器</b>　以表格形式并排查看两个版本。返回差异视图时保留所选工作表和筛选条件。</li>
     </ul>
-    <p><b>本地只读对比。</b>工作簿在本机解析，不上传文件。内存缓存默认关闭，原生查看器使用只读临时副本。</p>
+    <p><b>本地只读预览。确认接受一侧后，由 IDEA 写入所选版本。</b>工作簿在本机解析，不上传文件。内存缓存默认关闭，原生查看器使用只读临时副本。</p>
     <p><b>设置</b> → 工具 → XSheet Diff</p>
   ]]></description>
   <change-notes><![CDATA[
+    <h3>V1.1.0 · Excel 三方冲突对比</h3>
+    <ul><li>在二进制合并窗口中对照左侧、基准与右侧，支持筛选、导出三个版本和整份接受一侧。</li></ul>
     <h3>V1.0.4 · 修复源文件定位异常</h3>
     <ul><li>修复在 IntelliJ IDEA 2026.1.3 中手动或自动定位源文件时，读取项目索引可能触发的异常。</li></ul>
     <h3>V1.0.3 · 跨平台支持</h3>
@@ -66,6 +70,7 @@
   <extensions defaultExtensionNs="com.intellij">
     <applicationService serviceImplementation="local.excel.Settings"/>
     <applicationConfigurable parentId="tools" id="local.excel.settings" displayName="XSheet Diff" instance="local.excel.SettingsPage"/>
+    <diff.merge.MergeTool implementation="local.excel.ExcelMergeTool" order="first"/>
     <diff.DiffTool implementation="local.excel.ExcelTool" order="first"/>
   </extensions>
 </idea-plugin>

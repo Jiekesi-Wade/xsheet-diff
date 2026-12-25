@@ -3,7 +3,7 @@ package local.excel;
 import java.util.*;
 
 final class Comparison {
-    private record Key(String sheet,String section,String address,int occurrence) {}
+    record Key(String sheet,String section,String address,int occurrence) {}
 
     record View(String left,String right,int added,int removed,int modified,int affected,int total) {
         String summary(){
@@ -26,8 +26,8 @@ final class Comparison {
     Comparison(String a,String b,java.util.function.BooleanSupplier cancelled) {
         this.cancelled=cancelled;
         this.before=a;this.after=b;
-        leftRows=read(a);
-        rightRows=read(b);
+        leftRows=read(a,sheets,cancelled);
+        rightRows=read(b,sheets,cancelled);
         leftRows.forEach((key,value)->{
             check(); String after=rightRows.get(key);
             if(!value.equals(after))delta.put(key,after==null?-1:0);
@@ -37,11 +37,12 @@ final class Comparison {
 
     List<String> sheets(){return List.copyOf(sheets);}
 
-    private Map<Key,String> read(String text){
+    static Map<Key,String> read(String text,Set<String> sheets,java.util.function.BooleanSupplier cancelled){
         Map<Key,String> map=new LinkedHashMap<>();
         String sheet="", section="";
         for(Iterator<String> it=text.lines().iterator();it.hasNext();){
-            check(); String line=it.next();
+            if(cancelled.getAsBoolean()||Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException();
+            String line=it.next();
             if(line.isBlank())continue;
             if(line.startsWith(SHEET)){
                 sheet=line.substring(SHEET.length());
